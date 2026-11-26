@@ -322,6 +322,19 @@ nav a.on{background:var(--gloss),var(--glass) center/100% 300px,#5a0402;box-shad
 .mc .mi img.b{opacity:0}.mc .mi.back img.b{opacity:1}.mc .mi.back img.f{opacity:0}
 .mc:hover .mi:not(.back) img.b+*{}
 .fb2 button{min-width:72px}
+video::-webkit-media-controls,video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0}
+.cover .vf{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+img.eev{object-fit:contain}
+.xp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:900px){.xp{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.xp{grid-template-columns:minmax(0,1fr)}}
+.xp a{position:relative;display:flex;flex-direction:column;gap:6px;text-decoration:none;padding:22px 60px 22px 22px;border-radius:18px;border:1px solid rgba(255,120,100,.28);background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.78) 75%),var(--glass) center/100% 420px repeat-y,#2a0201;box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.xp a b{font:800 20px/1.1 var(--h);text-transform:uppercase}
+.xp a span:not(.arr){color:#c9c9cc;font-size:15px}
+.xp a .arr{position:absolute;right:20px;top:50%;margin-top:-11px}
+.xp a:hover{border-color:rgba(255,140,120,.7);background:var(--gloss),var(--glass) center/100% 420px repeat-y,#5a0402}
+.xp a:hover span:not(.arr){color:#fff}
+.burger{width:auto;padding:0 10px;gap:8px;display:none;align-items:center;border:1px solid var(--line);border-radius:999px;min-height:42px}
+.bl{font:700 14px/1 var(--b)}
+@media(max-width:1020px){.burger{display:flex}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.in{opacity:1}}
 </style>
 </head>
@@ -331,7 +344,7 @@ nav a.on{background:var(--gloss),var(--glass) center/100% 300px,#5a0402;box-shad
 <header>
  <div class="hd">
   <a class="logo" href="#about" aria-label="Enter/Exit"><svg><use href="#ee"/></svg>ENTER/EXIT</a>
-  <button class="ib burger" id="burger" aria-label="Menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M3 8h20M3 18h20" stroke="currentColor" stroke-width="2"/></svg></button>
+  <button class="ib burger" id="burger" aria-label="Menu" aria-expanded="false"><span class="bl" data-t="nav_menu"></span><svg width="26" height="26" viewBox="0 0 26 26"><path d="M3 8h20M3 18h20" stroke="currentColor" stroke-width="2"/></svg></button>
   <nav id="nav">
    <a href="#about" data-t="nav_about"></a><a href="#releases" data-t="nav_releases"></a><a href="#artists" data-t="nav_artists"></a><a href="#events" data-t="nav_events"></a><a href="#videos" data-t="nav_videos"></a><a href="#merch" data-t="nav_merch"></a><a href="#contacts" data-t="nav_contacts"></a>
    <div class="langs" id="langs" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="uk">UA</button><button data-l="ru">RU</button><button data-l="pl">PL</button></div>
@@ -352,13 +365,17 @@ nav a.on{background:var(--gloss),var(--glass) center/100% 300px,#5a0402;box-shad
     <span class="chip in d1"><i></i>Electronic Music Movement</span>
     <h1 class="in d2">Enter<span>/</span><br>Exit</h1>
     <p class="in d3" data-t="hero_lead"></p>
-    <div class="btns in d4"><a class="btn" href="#events"><span data-t="nav_events"></span><span class="arr">↗</span></a><a class="btn o" href="#releases"><span data-t="nav_releases"></span><span class="arr">↗</span></a></div>
+    <div class="btns in d4"><a class="btn" href="#releases"><span data-t="nav_releases"></span><span class="arr">↗</span></a><a class="btn o" href="#events"><span data-t="nav_events"></span><span class="arr">↗</span></a><a class="btn o" href="#merch"><span data-t="nav_merch"></span><span class="arr">↗</span></a></div>
    </div>
    
   </div>
  </section>
  <div class="tick" aria-hidden="true"><div id="tick"></div></div>
 
+ <section class="band" style="padding-bottom:0"><div class="wrap">
+  <div class="sh"><h2 data-t="explore"></h2></div>
+  <div class="xp" id="xp"></div>
+ </div></section>
  <section class="band"><div class="wrap" id="homeAlb"></div></section>
 
  <section class="band"><div class="wrap who">
@@ -578,6 +595,14 @@ how2:['Tap “Buy in Telegram”. A chat with us opens and the order text is cop
 how3:['Paste the text and send it. We reply with payment and delivery details.','Вставте текст і надішліть. Ми відповімо з деталями оплати й доставки.','Вставьте текст и отправьте. Мы ответим с деталями оплаты и доставки.','Wklej tekst i wyślij. Odpiszemy ze szczegółami płatności i dostawy.'],
 front:['Front','Перед','Перед','Przód'],
 back:['Back','Спина','Спина','Tył'],
+nav_menu:['Menu','Меню','Меню','Menu'],
+explore:['Explore','Розділи','Разделы','Sekcje'],
+ex_rel:['Whole House Mad and what comes next','Whole House Mad і що буде далі','Whole House Mad и что дальше','Whole House Mad i co dalej'],
+ex_art:['Nine artists on our first release','Дев’ять артистів першого релізу','Девять артистов первого релиза','Dziewięciu artystów pierwszego wydania'],
+ex_ev:['Posters and line-ups of our nights','Постери й лайнапи наших ночей','Постеры и лайнапы наших ночей','Plakaty i line-upy naszych nocy'],
+ex_vid:['Showcase sets from our YouTube','Сети з шоукейсів на нашому YouTube','Сеты с шоукейсов на нашем YouTube','Sety z showcase’ów na naszym YouTube'],
+ex_mer:['Tee and tote, ordered via Telegram','Футболка й шопер, замовлення в Telegram','Футболка и шопер, заказ в Telegram','Koszulka i torba, zamówienie przez Telegram'],
+ex_con:['Demos, booking, socials','Демо, букінг, соцмережі','Демо, букинг, соцсети','Dema, booking, social media'],
 };
 
 /* ===== ДАННЫЕ ===== */
@@ -602,7 +627,8 @@ const YT_UPLOADS='UUKFVyx1rK1NLn5X6LDlL2ww';
 const SC=S.soundcloud[2];
 // Релизы. tr: [артист, трек]
 const R=[
- {id:'whole-house-mad',cat:'EE001',t:'Whole House Mad',a:'Various Artists',f:'Digital',d:'2026-12-01',
+ {id:'whole-house-mad',cat:'EE001',t:'Whole House Mad',a:'Various Artists',f:'Digital',d:'', // дата выхода ГГГГ-ММ-ДД; пусто — «Скоро»
+ 
   tr:[['Enter/Exit','Intro Track'],['Sirdsapes','Friends With Benefits'],['Re:drum','Kazantip 2027'],['Giv3mekiss','Endless'],['Belzebass & Stelmakh','Ainda'],['Cyberpunkers','Deepwb'],['Dragan Zaranoff','Freak'],['Thundhertz','ClothOff'],['Tap.T','Pain']]}
 ];
 const ALB=R[0];
@@ -615,14 +641,14 @@ const A=[
 const E=[
  // img — постер (ссылка или файл в папке img, например 'poster-cialo.jpg')
  {d:'2024-06-01',time:'23:00',t:'ENTER/EXIT Rave with Randomer',place:'Warszawa, Praga Centrum',lu:['Randomer (UK)','Nastya Muravyova (UA)','Sirdsapes','Re:drum (UA)','Nekto','Jess'],img:'poster-praga.jpg'},
- {d:'2025-04-05',time:'23:00',t:'Enter/Exit × Aliens pres. Sarah Sommers',place:'Warszawa, OCZKI',lu:['Sarah Sommers (live)','Re:drum','Yes Stanley','Hard Being Hot','Teen Spirit','Dima Kachan','Dolu','Syrphin','SDS'],url:'https://ra.co/events/2120088',img:'poster-oczki.jpg'},
- {d:'2025-07-25',time:'23:00',t:'Enter/Exit Showcase',place:'Białystok, Balance Klub',lu:['Re:drum','Hard Being Hot','Sirdsapes','Jess'],url:'https://ra.co/events/2195407',img:'poster-bialystok.jpg'},
- {d:'2026-01-16',time:'23:00',t:'Enter/Exit Showcase',place:'Wrocław, Ciało',lu:['Merq','Re:drum','Sirdsapes','Hard Being Hot','Glassz','SHTREEH','Teen Spirit','Yes Stanley'],img:'poster-cialo.jpg'}
+ {d:'2025-04-05',time:'23:00',t:'Enter/Exit × Aliens pres. Sarah Sommers',x:['Berlin’s Sarah Sommers played her first live set in Poland: ’90s rave, dub, drum & bass, Detroit and Berlin techno. A joint night with the Aliens crew, picked by Resident Advisor.','Берлінська Sarah Sommers зіграла свій перший лайв у Польщі: рейв 90-х, даб, драм-н-бейс, детройтське й берлінське техно. Спільна ніч з командою Aliens, яку відзначив Resident Advisor.','Берлинская Sarah Sommers сыграла свой первый лайв в Польше: рейв 90-х, даб, драм-н-бейс, детройтское и берлинское техно. Совместная ночь с командой Aliens, отмеченная Resident Advisor.','Sarah Sommers z Berlina zagrała swój pierwszy live w Polsce: rave lat 90., dub, drum & bass, techno z Detroit i Berlina. Wspólna noc z ekipą Aliens, wyróżniona przez Resident Advisor.'],place:'Warszawa, OCZKI',lu:['Sarah Sommers (live)','Re:drum','Yes Stanley','Hard Being Hot','Teen Spirit','Dima Kachan','Dolu','Syrphin','SDS'],url:'https://ra.co/events/2120088',img:'poster-oczki.jpg'},
+ {d:'2025-07-25',time:'23:00',t:'Enter/Exit Showcase',x:['Our first trip to Białystok, headlined by Re:drum, the artist behind “Hard Folk”. Gritty techno, broken rhythms, bass and punk energy. Tickets on the door only.','Перший виїзд у Білосток, хедлайнер — Re:drum, автор «Hard Folk». Брудне техно, ламані ритми, бас і панк-енергія. Квитки лише на вході.','Первый выезд в Белосток, хедлайнер — Re:drum, автор «Hard Folk». Грязное техно, ломаные ритмы, бас и панк-энергия. Билеты только на входе.','Pierwszy wyjazd do Białegostoku, headliner — Re:drum, twórca „Hard Folk”. Brudne techno, połamane rytmy, bas i punkowa energia. Bilety tylko przy wejściu.'],place:'Białystok, Balance Klub',lu:['Re:drum','Hard Being Hot','Sirdsapes','Jess'],url:'https://ra.co/events/2195407',img:'poster-bialystok.jpg'},
+ {d:'2026-01-16',time:'23:00',t:'Enter/Exit Showcase',x:['Our first night in Wrocław. Raw techno, distorted house, heavy electro, breakbeat and DnB, with one goal: to shift the vector of Europe’s underground and offer a real alternative to the sound that dominates today.','Наша перша ніч у Вроцлаві. Сире техно, перевантажений хаус, важке електро, брейкбіт і DnB — з однією метою: змістити вектор європейського андеграунду й дати справжню альтернативу домінантному звуку.','Наша первая ночь во Вроцлаве. Сырое техно, перегруженный хаус, тяжёлое электро, брейкбит и DnB — с одной целью: сместить вектор европейского андеграунда и дать настоящую альтернативу доминирующему звуку.','Nasza pierwsza noc we Wrocławiu. Surowe techno, przesterowany house, ciężkie electro, breakbeat i DnB — z jednym celem: przesunąć wektor europejskiego undergroundu i dać prawdziwą alternatywę dla dominującego brzmienia.'],place:'Wrocław, Ciało',url:'https://ra.co/events/2315749',lu:['Merq','Re:drum','Sirdsapes','Hard Being Hot','Glassz','SHTREEH','Teen Spirit','Yes Stanley'],img:'poster-cialo.jpg'}
 ];
 const V=[
  {yt:'-NnW8n7nbUo',t:'Sirdsapes | Enter/Exit Showcase @Ciało, Wrocław'},
  {yt:'8tvBA0iR1_I',t:'Hard Being Hot | Enter/Exit Showcase @Ciało, Wrocław'},
- {yt:'',t:'Merq | Enter/Exit Showcase @Ciało, Wrocław',url:'https://www.youtube.com/@enterexitpl/videos'}
+ {yt:'2BesvznM69g',t:'Merq | Enter/Exit Showcase @Ciało, Wrocław'}
 ];
 const TODAY=new Date();
 
@@ -653,7 +679,7 @@ const albumArt=()=>{const i='a'+(++uid);
  <linearGradient id="${i}d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></linearGradient><filter id="${i}f" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter></defs>
  ${brackets(400,400,22,26)}<path d="M200 14v18M191 23h18M200 368v18M191 377h18" stroke="#fff" stroke-width="1.5" opacity=".8"/>
  <text x="44" y="56" font-family="JetBrains Mono,monospace" font-size="13" fill="#ddd">EE001</text>
- <text x="356" y="58" text-anchor="end" font-family="Unbounded,sans-serif" font-weight="800" font-style="italic" font-size="22" fill="${RED}">01/12</text>
+ <text x="356" y="58" text-anchor="end" font-family="Unbounded,sans-serif" font-weight="800" font-style="italic" font-size="22" fill="${RED}">2026</text>
  <rect x="0" y="300" width="400" height="100" fill="url(#${i}d)"/><text x="44" y="350" font-family="Unbounded,sans-serif" font-weight="800" font-size="21" fill="#fff">WHOLE HOUSE MAD</text>
  <text x="356" y="350" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="13" fill="#ddd">VA</text></svg>`};
 // плитка артиста: имя, повторённое как надписи на красном стеклянном кубе
@@ -700,11 +726,11 @@ const cov=r=>`<span class="cover"><video src="ee-logo.mp4" poster="ee-logo.jpg" 
 const daysTo=d=>Math.ceil((new Date(d+'T00:00')-TODAY)/864e5);
 const trackRow=([n,tr])=>{const as=artistOf(n);const who=as.length?n.split(' & ').map(x=>{const a=A.find(y=>y.n===x);return a?`<a href="#${a.id}">${esc(x)}</a>`:esc(x)}).join(' &amp; '):esc(n);
  return `<li><b>${who}</b><span>${esc(tr)}</span></li>`};
-const albumBlock=(full)=>{const r=ALB,dl=daysTo(r.d);
+const albumBlock=(full)=>{const r=ALB,dl=r.d?daysTo(r.d):0;
  return `<div class="alb">${cov(r)}<div>
  <span class="kick">${t('first_rel')}, ${r.cat}</span>
  <h2>${esc(r.t)}</h2>
- <div class="meta"><span>${t('va')}</span><span>${t('n_tracks',{n:r.tr.length})}</span><span><b>${dl>0?t('out_on',{d:fd(r.d)}):t('out_now')}</b></span></div>
+ <div class="meta"><span>${t('va')}</span><span>${t('n_tracks',{n:r.tr.length})}</span><span><b>${!r.d?t('soon_tag'):dl>0?t('out_on',{d:fd(r.d)}):t('out_now')}</b></span></div>
  ${dl>0?`<div class="cd">${t('days_left',{n:'<b>'+dl+'</b>'})}</div>`:''}
  <ol class="trk">${(full?r.tr:r.tr.slice(0,5)).map(trackRow).join('')}</ol>
  <div class="btns"><a class="btn" href="${SC}">${t('on_sc')}${arr}</a>${full?'':`<a class="btn o" href="#${r.id}">${t('open_release')}${arr}</a>`}</div></div></div>`};
@@ -712,7 +738,7 @@ const isPast=e=>e.past||(e.d&&new Date(e.d+'T23:59')<TODAY);
 const evRow=e=>{const past=isPast(e),d=e.d?new Date(e.d):null;
  const dt=d?`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}<small>${d.getFullYear()}${e.time?', '+e.time:''}</small>`:`E/E<small>Showcase</small>`;
  const act=past?(e.url?`<a class="btn o np" href="${esc(e.url)}">Resident Advisor</a>`:`<span class="lab mute">${t('was')}</span>`):`<a class="btn" href="${esc(e.tix)}">${t('tickets')}${arr}</a>`;
- return `<div class="er${past?' past':''}"><div class="dt">${dt}</div><div><h4>${esc(e.t)}</h4><div class="lu">${esc(e.place)}. ${e.lu.map(esc).join(', ')}</div></div>${act}</div>`};
+ return `<div class="er${past?' past':''}"><div class="dt">${dt}</div><div><h4>${esc(e.t)}</h4><div class="lu">${esc(e.place)}. ${e.lu.map(esc).join(', ')}</div>${e.x?`<p class="mute" style="margin:8px 0 0;max-width:70ch;font-size:15px">${esc(e.x[LI]||e.x[0])}</p>`:''}</div>${act}</div>`};
 const soonBox=()=>`<div class="soon"><p>${t('soon')}</p><div class="btns"><a class="btn" href="${S.instagram[2]}">Instagram${arr}</a><a class="btn o" href="${S.ra[2]}">Resident Advisor${arr}</a></div></div>`;
 const play='<b><svg width="20" height="20"><path d="M6 3l12 7-12 7z" fill="#fff"/></svg></b>';
 const vid=v=>{const i=V.indexOf(v);
@@ -748,7 +774,7 @@ const render=()=>{
  $$('[data-th]').forEach(e=>e.innerHTML=t(e.dataset.th));
  $$('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
  $$('#langs button').forEach((b,i)=>b.setAttribute('aria-pressed',i===LI));
- const d=new Date(ALB.d);$('#hudNum').innerHTML=`${String(d.getDate()).padStart(2,'0')}<small>/${String(d.getMonth()+1).padStart(2,'0')}</small>`;
+ if(ALB.d){const d=new Date(ALB.d);$('#hudNum').innerHTML=`${String(d.getDate()).padStart(2,'0')}<small>/${String(d.getMonth()+1).padStart(2,'0')}</small>`}else $('#hudNum').innerHTML=`EE<small>/001</small>`;
  $('#tick').textContent=Array(2).fill([ALB.t+' VA',...ALB.tr.map(([n,tr])=>n+' — '+tr)].join('   ✦   ')+'   ✦   ').join('');
  $('#do').innerHTML=[1,2,3,4].map(n=>`<div><b>${t('do'+n+'t')}</b><p>${t('do'+n)}</p></div>`).join('');
  const u=up(),pl=pastL();
@@ -767,11 +793,13 @@ const render=()=>{
  if(!$('#chanPlayer iframe'))$('#chanPlayer').innerHTML=chanIdle();
  $('#gal').innerHTML=EVS().map(pcard).join('');
  $('#ar').innerHTML=A.map(acard).join('');
+ if(window.__fixVideos)setTimeout(window.__fixVideos,0);
  $('#mg').innerHTML=M.map(mcard).join('');
+ $('#xp').innerHTML=[['releases','ex_rel'],['artists','ex_art'],['events','ex_ev'],['videos','ex_vid'],['merch','ex_mer'],['contacts','ex_con']].map(([k,d])=>`<a href="#${k}"><b>${t('nav_'+k)}</b><span>${t(d)}</span>${arr}</a>`).join('');
 };
 
 const relPage=r=>`<div class="crumb"><a href="#releases">${t('nav_releases')}</a><span>/</span><span>${r.cat}</span></div>${albumBlock(true)}
- <dl class="spec" style="margin-top:36px"><dt>${t('format')}</dt><dd>${r.f}</dd><dt>${t('date')}</dt><dd>${fd(r.d)}</dd><dt>${t('catno')}</dt><dd>${r.cat}</dd></dl>`;
+ <dl class="spec" style="margin-top:36px"><dt>${t('format')}</dt><dd>${r.f}</dd><dt>${t('date')}</dt><dd>${r.d?fd(r.d):t('soon_tag')}</dd><dt>${t('catno')}</dt><dd>${r.cat}</dd></dl>`;
 const artPage=a=>{const tr=trackOf(a),vs=V.filter(v=>v.t.includes(a.n)),ev=E.filter(e=>e.lu.some(n=>n.includes(a.n)));
  return `<section class="band"><div class="wrap"><div class="crumb"><a href="#artists">${t('nav_artists')}</a><span>/</span><span>${esc(a.n)}</span></div>
  <div class="ahead"><div class="pic">${tile(a.n,A.indexOf(a)+1)}</div><div><span class="tag r">${t('compilation')}: Whole House Mad</span><h1>${esc(a.n)}</h1>
@@ -793,6 +821,7 @@ const route=(keepScroll)=>{let k=location.hash.slice(1)||'about',v=k,sec=k,title
  links.forEach(l=>{const on=l.getAttribute('href')==='#'+sec;l.classList.toggle('on',on);on?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current')});
  document.title=v==='about'?'Enter/Exit — Electronic Music Movement':title+' — Enter/Exit';
  nav.classList.remove('open');$('#burger').setAttribute('aria-expanded','false');
+ if(window.__fixVideos)setTimeout(window.__fixVideos,0);
  if(!keepScroll)window.scrollTo(0,0);if(window.__gl)window.__gl.wake()};
 $('#burger').onclick=()=>{const o=nav.classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
 addEventListener('hashchange',()=>route());
@@ -804,7 +833,7 @@ const mov=$('#mov');let pi=0;
 const phHtml=i=>{const L=EVS(),e=L[i];
  return `<figure style="margin:0"><div class="ph pst">${posterArt(e)}${posterImg(e)}</div>
  <div class="phn"><button class="btn o np" data-pn="-1" aria-label="Prev">←</button><span class="lab mute">${i+1}/${L.length}</span><button class="btn o np" data-pn="1" aria-label="Next">→</button></div>
- <h3 class="s" style="margin:24px 0 8px">${esc(e.t)}</h3><p class="mute" style="margin:0 0 8px">${e.d?fd(e.d)+', ':''}${esc(e.place)}</p><p style="margin:0 0 18px">${e.lu.map(esc).join(', ')}</p>
+ <h3 class="s" style="margin:24px 0 8px">${esc(e.t)}</h3><p class="mute" style="margin:0 0 8px">${e.d?fd(e.d)+', ':''}${esc(e.place)}</p>${e.x?`<p style="margin:0 0 14px;color:#d6d6d9;max-width:62ch">${esc(e.x[LI]||e.x[0])}</p>`:''}<p style="margin:0 0 18px" class="mute">${e.lu.map(esc).join(', ')}</p>
  ${e.url?`<a class="btn o" href="${esc(e.url)}">Resident Advisor<span class="arr">↗</span></a>`:''}</figure>`};
 const close=()=>{mov.classList.remove('open');document.body.style.overflow=''};
 const step=d=>{const n=EVS().length;pi=(pi+d+n)%n;$('#mbody').innerHTML=phHtml(pi)};
@@ -815,14 +844,21 @@ document.addEventListener('click',e=>{const x=e.target;
 document.addEventListener('keydown',e=>{if(!mov.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 $('#nl').onsubmit=e=>{e.preventDefault();$('#ok').textContent=t('thanks',{e:$('#em').value});$('#em').value=''};
 
-/* ===== видео-логотип ===== */
-{const v=$('#eev');
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}
- else{const p=v.play();if(p&&p.catch)p.catch(()=>{});
+/* ===== видео-логотип: автозапуск, а если браузер не дал — анимированная картинка ===== */
+let noAuto=false;
+const toImg=v=>{if(!v.isConnected)return;const i=document.createElement('img');i.src='ee-logo.webp';i.alt='';i.setAttribute('aria-hidden','true');i.className=(v.className+' vf').trim();if(v.id)i.id=v.id;v.replaceWith(i)};
+const fixVideos=()=>{document.querySelectorAll('video[autoplay]:not([data-ok])').forEach(v=>{
+ v.dataset.ok='1';v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');
+ if(noAuto){toImg(v);return}
+ const p=v.play();if(p&&p.catch)p.catch(()=>{noAuto=true;toImg(v)});
+ setTimeout(()=>{if(v.isConnected&&v.paused){noAuto=true;toImg(v)}},1500)})};
+window.__fixVideos=fixVideos;fixVideos();
+{const g=$('#heroGL');
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   let mx=0,my=0,cx=0,cy=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
-  const loop=()=>{cx+=(mx-cx)*.06;cy+=(my-cy)*.06;v.style.setProperty('--px',(cx*24).toFixed(1)+'px');v.style.setProperty('--py',(cy*18).toFixed(1)+'px');requestAnimationFrame(loop)};loop();
-  document.addEventListener('visibilitychange',()=>{document.hidden?v.pause():v.play().catch(()=>{})})}
- window.__gl=null}
+  const loop=()=>{cx+=(mx-cx)*.06;cy+=(my-cy)*.06;g.style.setProperty('--px',(cx*24).toFixed(1)+'px');g.style.setProperty('--py',(cy*18).toFixed(1)+'px');requestAnimationFrame(loop)};loop()}
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)document.querySelectorAll('video[data-ok]').forEach(v=>v.play().catch(()=>{}))})}
+window.__gl=null;
 }
 </script>
 </body>
